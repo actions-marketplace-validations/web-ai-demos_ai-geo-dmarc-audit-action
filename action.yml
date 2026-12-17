@@ -1,0 +1,44 @@
+name: "AI Search (GEO), EU WCAG & DMARC Security Audit"
+author: "Web AI Demos"
+description: "Zero-dependency CI/CD check for ChatGPT/Perplexity visibility (/llms.txt, JSON-LD), EU Accessibility (WCAG/EAA), and SPF/DMARC DNS."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  url:
+    description: "Target production or staging HTTPS URL to audit (e.g. https://example.com)"
+    required: true
+  min_score:
+    description: "Minimum combined readiness score (/100) before warning or failing"
+    required: false
+    default: "60"
+  fail_on_threshold:
+    description: "Set to 'true' to fail the CI step when overall_score < min_score"
+    required: false
+    default: "false"
+
+outputs:
+  geo_score:
+    description: "AI Search (ChatGPT / Perplexity / Claude) GEO score (/100)"
+    value: ${{ steps.audit.outputs.geo_score }}
+  eaa_score:
+    description: "EU Accessibility (WCAG 2.1 AA) & GDPR hygiene score (/100)"
+    value: ${{ steps.audit.outputs.eaa_score }}
+  dmarc_score:
+    description: "Email Deliverability (SPF & DMARC) anti-spoofing score (/100)"
+    value: ${{ steps.audit.outputs.dmarc_score }}
+  overall_score:
+    description: "Weighted overall 2026 technical readiness score (/100)"
+    value: ${{ steps.audit.outputs.overall_score }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: audit
+      shell: bash
+      env:
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_MIN_SCORE: ${{ inputs.min_score }}
+        INPUT_FAIL_ON_THRESHOLD: ${{ inputs.fail_on_threshold }}
+      run: python3 "${{ github.action_path }}/audit_action.py"
