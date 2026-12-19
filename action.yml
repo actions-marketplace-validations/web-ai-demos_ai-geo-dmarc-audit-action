@@ -1,6 +1,6 @@
 name: "AI Search (GEO), EU WCAG & DMARC Security Audit"
 author: "Web AI Demos"
-description: "Zero-dependency CI/CD check for ChatGPT/Perplexity visibility (/llms.txt, JSON-LD), EU Accessibility (WCAG/EAA), and SPF/DMARC DNS."
+description: "CI/CD audit for ChatGPT/Perplexity GEO (llms.txt, JSON-LD), EU WCAG/EAA accessibility, and SPF/DMARC DNS."
 branding:
   icon: "shield"
   color: "blue"
